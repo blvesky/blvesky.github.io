@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Personality Hub — Big Five &amp; Ikigai Tests</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:#FAF6EF;color:#2B2622}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:600;letter-spacing:1px;text-align:center;color:#B5442C}
+.sub{text-align:center;color:#7A7268;font-size:14px;margin-top:8px;line-height:1.7}
+.screen{display:none}.screen.on{display:block;animation:fadeUp .3s ease-out both}
+.card{margin-top:22px;background:#FFFDF8;border:1px solid rgba(43,38,34,.08);border-radius:20px;padding:24px;box-shadow:0 8px 32px rgba(43,38,34,.08)}
+.card h2{font-size:21px;font-weight:700;line-height:1.35}
+.card p{font-size:15px;line-height:1.75;margin-top:8px;color:#3A342E}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#B5442C;background:rgba(181,68,44,.08);border-radius:999px;padding:5px 11px}
+.meta-row{display:flex;gap:14px;margin-top:12px;color:#7A7268;font-size:13px}
+.status{margin-top:12px;font-size:13px;font-weight:600}
+.status.done{color:#3E7C59}.status.todo{color:#A79E93}
+.btn{display:block;width:100%;min-height:50px;margin-top:18px;border:none;border-radius:999px;background:#B5442C;color:#fff;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;padding:12px 18px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid rgba(181,68,44,.4);color:#B5442C}
+.btn:disabled{background:#D8D2C8;color:#8A8378;cursor:not-allowed}
+.note{margin-top:22px;font-size:13px;line-height:1.8;color:#7A7268;background:#FFFDF8;border:1px solid rgba(43,38,34,.08);border-radius:16px;padding:16px 18px}
+.prog-row{display:flex;align-items:center;margin-top:6px}
+.prog-txt{font-size:12px;color:#A79E93;font-weight:600;letter-spacing:.12em}
+.back{margin-left:auto;background:none;border:none;color:#7A7268;font-size:14px;cursor:pointer;font-family:inherit;padding:6px 0;visibility:hidden}
+.bar{height:6px;border-radius:999px;background:rgba(43,38,34,.08);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#B5442C;border-radius:999px;width:0;transition:width .3s ease}
+.q{font-family:Georgia,serif;font-size:24px;font-weight:600;line-height:1.5;margin-top:28px;min-height:72px}
+.opt{display:block;width:100%;min-height:54px;margin-top:10px;padding:13px 18px;border-radius:16px;border:1.5px solid rgba(43,38,34,.08);background:#FFFDF8;font-size:16px;color:#2B2622;text-align:left;font-family:inherit;cursor:pointer}
+.opt.on{background:rgba(181,68,44,.08);border-color:#B5442C}
+.opt .dot{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:12px;border:1.5px solid rgba(43,38,34,.25);vertical-align:1px}
+.opt.on .dot{background:#B5442C;border-color:#B5442C}
+.meta{text-align:center;color:#A79E93;font-size:11px;font-weight:600;letter-spacing:.18em}
+.callout{font-family:Georgia,serif;text-align:center;font-size:22px;font-weight:600;line-height:1.55;margin-top:16px}
+.dim{margin-top:20px}.dim-head{display:flex;align-items:baseline}
+.dim-name{font-size:16px;font-weight:600}.dim-val{margin-left:auto;font-size:15px;color:#7A7268}
+.dim p{font-size:15px;line-height:1.75;margin-top:9px}
+.dark{background:#1C1C1E;color:#F5F3EF}.dark h2{color:#BE9A5E;text-align:center;font-family:Georgia,serif;font-size:27px}
+.dark p{color:#F5F3EF}.dark .sw{color:#9A958C;text-align:center;font-size:14px}
+.brow{margin-top:13px}.brow .bl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.track{height:6px;background:rgba(245,243,239,.12);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width .6s ease}
+.stept{margin-top:22px;font-weight:700;color:#BE9A5E;font-size:12px;letter-spacing:.16em}
+.fun{margin-top:18px;text-align:center;color:#A79E93;font-size:12px;line-height:1.7}
+.topnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.home-link{background:none;border:none;color:#B5442C;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;padding:4px 0}
+ul.points{margin:10px 0 0 18px;font-size:15px;line-height:1.8}
+.combo{font-size:16px;line-height:1.85;margin-top:14px}
+.savewarn{margin-top:14px;font-size:13px;line-height:1.6;color:#B5442C;background:rgba(181,68,44,.08);border-radius:12px;padding:10px 14px}
+.dark .savewarn{color:#E8B4A6;background:rgba(181,68,44,.3)}
+.unlock-row{display:flex;gap:10px;margin-top:12px}
+.unlock-row input{flex:1;min-width:0;min-height:50px;border:1.5px solid rgba(43,38,34,.15);border-radius:999px;padding:10px 18px;font-size:15px;font-family:inherit;background:#fff;color:#2B2622}
+.unlock-row .btn{width:auto;margin-top:0;flex:none}
+@media print{.btn,.topnav,.note,#exportCard{display:none!important}body{background:#fff}.card{box-shadow:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topnav"><button type="button" class="home-link" id="navHome">&#8592; All tests</button><span style="font-size:12px;color:#A79E93;letter-spacing:.14em;font-weight:600">PERSONALITY HUB</span></div>
+
+<!-- HOME -->
+<section class="screen on" id="scrHome">
+<h1>Personality Hub</h1>
+<p class="sub">Two short tests, one clearer picture of yourself.<br/>Take them in any order — your combined report unlocks when both are done.</p>
+
+<div class="card">
+<span class="badge">START HERE &middot; FIVE-FACTOR MODEL</span>
+<h2 style="margin-top:12px">Big Five Personality Test</h2>
+<p>The five traits psychologists actually measure: Extraversion, Agreeableness, Conscientiousness, Emotional Stability, and Openness. The questions were written for this quiz and informed by the public-domain International Personality Item Pool (IPIP).</p>
+<div class="meta-row"><span>25 questions</span><span>About 2 minutes</span></div>
+<p class="status todo" id="statusBigFive">Not taken yet</p>
+<button type="button" class="btn" id="goBigFive">Take the Big Five test</button>
+<button type="button" class="btn ghost" id="viewBigFive" style="display:none">View your Big Five result</button>
+</div>
+
+<div class="card">
+<span class="badge">SCORE YOUR FOUR CORNERS</span>
+<h2 style="margin-top:12px">Ikigai Test</h2>
+<p>Four corners — what you love, what you are good at, what the world needs, and what you can be paid for — and how strongly you rate each one right now.</p>
+<div class="meta-row"><span>16 questions</span><span>About 2 minutes</span></div>
+<p class="status todo" id="statusIkigai">Not taken yet</p>
+<button type="button" class="btn" id="goIkigai">Take the Ikigai test</button>
+<button type="button" class="btn ghost" id="viewIkigai" style="display:none">View your Ikigai result</button>
+</div>
+
+<div class="card">
+<span class="badge">COMBINED REPORT</span>
+<h2 style="margin-top:12px">Your Combined Report</h2>
+<p id="reportTeaser">Finish both tests and this page puts your Big Five profile and your Ikigai result side by side, with a short read on how they fit together.</p>
+<button type="button" class="btn" id="goReport">View combined report</button>
+</div>
+
+<div class="note">These tests are for fun and self-reflection. They are not a medical or clinical assessment, and no score here is a label for who you are. Everything runs on this page — your answers stay in your own browser and are never sent anywhere. Percentages are your own answers rescaled onto a 0–100 scale — they are not percentiles and do not rank you against other people.</div>
+</section>
+
+<!-- BIG FIVE INTRO -->
+<section class="screen" id="bfIntro">
+<h1>Big Five Personality Test</h1>
+<p class="sub">25 statements. Pick the answer that sounds most like you.</p>
+<div class="card">
+<p>The Big Five describes personality along five traits: <b>Extraversion, Agreeableness, Conscientiousness, Emotional Stability,</b> and <b>Openness</b>.</p>
+<p>There are no right answers and no trick questions — go with your first instinct. Your result is a snapshot of how you answered today, meant for self-reflection and entertainment, not a clinical assessment.</p>
+<p style="color:#7A7268;font-size:13px">Questions are original English wording written for this test, based on constructs from the IPIP (International Personality Item Pool), which is in the public domain.</p>
+</div>
+<button type="button" class="btn" id="bfStart">Start the test</button>
+</section>
+
+<!-- BIG FIVE QUIZ -->
+<section class="screen" id="bfQuiz">
+<div class="prog-row"><span class="prog-txt" id="bfProgTxt">Question 1 of 25</span><button type="button" class="back" id="bfBack">&#8592; Back</button></div>
+<div class="bar"><i id="bfProgFill"></i></div>
+<p class="q" id="bfQText" aria-live="polite"></p>
+<div id="bfOpts"></div>
+</section>
+
+<!-- BIG FIVE RESULT -->
+<section class="screen" id="bfResult">
+<div class="card">
+<p class="meta">BIG FIVE &middot; YOUR RESULT</p>
+<p class="callout" id="bfCallout"></p>
+<div id="bfDims"></div>
+<p class="savewarn" id="bfSaveWarn" style="display:none"></p>
+<p class="fun">This card records how you answered this time. Take it again in a few months and the numbers may shift.</p>
+</div>
+<button type="button" class="btn" id="bfToIkigai">Next: take the Ikigai test</button>
+<button type="button" class="btn ghost" id="bfAgain">Retake the Big Five</button>
+<button type="button" class="btn ghost" id="bfHome">Back to all tests</button>
+</section>
+
+<!-- IKIGAI INTRO -->
+<section class="screen" id="ikIntro">
+<h1>Ikigai Test</h1>
+<p class="sub">16 statements about what you love, what you do well,<br/>what people need, and what could pay.</p>
+<div class="card">
+<p>Ikigai is the overlap of four things: <b>what you love, what you are good at, what the world needs,</b> and <b>what you can be paid for</b>. This test scores each corner and names the pattern your answers make. One honest limit: it scores how strongly you rate each corner — it cannot tell whether all four point at the same activity. That part only you can check.</p>
+<p>Answer for your life as it actually is right now, not the version you wish were true. For self-reflection and entertainment — not career advice set in stone.</p>
+</div>
+<button type="button" class="btn" id="ikStart">Start the test</button>
+</section>
+
+<!-- IKIGAI QUIZ -->
+<section class="screen" id="ikQuiz">
+<div class="prog-row"><span class="prog-txt" id="ikProgTxt">Question 1 of 16</span><button type="button" class="back" id="ikBack">&#8592; Back</button></div>
+<div class="bar"><i id="ikProgFill"></i></div>
+<p class="q" id="ikQText" aria-live="polite"></p>
+<div id="ikOpts"></div>
+</section>
+
+<!-- IKIGAI RESULT -->
+<section class="screen" id="ikResult">
+<div class="card dark">
+<p class="meta" style="color:#9A958C">IKIGAI &middot; YOUR RESULT</p>
+<h2 id="ikName" style="margin-top:12px"></h2>
+<p class="sw"><span id="ikStrong"></span><br/><span id="ikWeak"></span></p>
+<div id="ikBars"></div>
+<p id="ikDesc"></p>
+<p class="stept">ONE SMALL NEXT STEP</p>
+<p id="ikStep"></p>
+<p class="savewarn" id="ikSaveWarn" style="display:none"></p>
+</div>
+<button type="button" class="btn" id="ikToReport">See your combined report</button>
+<button type="button" class="btn ghost" id="ikAgain">Retake the Ikigai test</button>
+<button type="button" class="btn ghost" id="ikHome">Back to all tests</button>
+</section>
+
+<!-- REPORT -->
+<section class="screen" id="scrReport">
+<h1>Combined Report</h1>
+<p class="sub">Your two results, side by side.</p>
+<div id="reportBody"></div>
+<div class="card" id="exportCard" style="display:none">
+<h2>Take your report with you</h2>
+<p>Print a clean copy of this report, or save a share image of your scores.</p>
+<div id="unlockArea">
+<p id="unlockMsg">Printing and the share image are the paid extra. Enter an unlock code to turn them on.</p>
+<div class="unlock-row"><input type="text" id="unlockInput" placeholder="Unlock code" autocomplete="off"/><button type="button" class="btn" id="unlockBtn">Unlock</button></div>
+<p id="buyLine" style="display:none">Need a code? <a id="buyLink" href="#" target="_blank" rel="noopener">Get one here</a>.</p>
+</div>
+<button type="button" class="btn" id="expPrint" disabled>Print / save as PDF</button>
+<button type="button" class="btn ghost" id="expShare" disabled>Save share image</button>
+</div>
+<button type="button" class="btn ghost" id="reportHome">Back to all tests</button>
+</section>
+</div>
+
+<script>
+"use strict";
+/* ============ BIG FIVE DATA (scoring keys unchanged from the verified version) ============ */
+var BF_DIMS=[
+ {key:'E',name:'Extraversion',color:'#C07A5C'},
+ {key:'A',name:'Agreeableness',color:'#C96F7B'},
+ {key:'C',name:'Conscientiousness',color:'#5B7FB8'},
+ {key:'S',name:'Emotional Stability',color:'#6FA287'},
+ {key:'O',name:'Openness',color:'#C9A25E'}];
+var BF_QUESTIONS=[
+ {dim:'E',rev:false,text:"At a party, I'm usually the one who gets the conversation going."},
+ {dim:'C',rev:false,text:"Before I head out, I make sure I have everything I need."},
+ {dim:'A',rev:false,text:"When a friend is upset, I feel it right along with them."},
+ {dim:'O',rev:false,text:"I often come up with unusual ideas."},
+ {dim:'S',rev:true,text:"When something small goes wrong, it can bother me for hours."},
+ {dim:'E',rev:true,text:"In a big group, I'd rather hang back and stay quiet."},
+ {dim:'A',rev:true,text:"Other people's problems aren't really mine to get involved in."},
+ {dim:'C',rev:true,text:"My desk is often so messy I can't find what I need."},
+ {dim:'O',rev:true,text:"Abstract topics don't really hold my interest."},
+ {dim:'S',rev:false,text:"When something unexpected happens, I can usually stay steady."},
+ {dim:'E',rev:false,text:"I find it easy to strike up a conversation with someone I just met."},
+ {dim:'C',rev:false,text:"If I said I'd do something, I get it done even if no one is checking."},
+ {dim:'A',rev:false,text:"When a friend has been misunderstood, I hear their side first."},
+ {dim:'O',rev:false,text:"Art, music, and poetry can genuinely move me."},
+ {dim:'S',rev:true,text:"An offhand comment from someone can replay in my head for days."},
+ {dim:'E',rev:true,text:"In a crowd, I don't usually speak up first."},
+ {dim:'A',rev:true,text:"It's hard for me to really care about people I don't know well."},
+ {dim:'C',rev:true,text:"I struggle to get started until a deadline is right on top of me."},
+ {dim:'O',rev:true,text:"I prefer things I can see and touch over flights of fancy."},
+ {dim:'S',rev:false,text:"I rarely lose sleep worrying about things that haven't happened yet."},
+ {dim:'E',rev:false,text:"Being around friends gives me a real lift."},
+ {dim:'C',rev:false,text:"I like to think through my day before it starts."},
+ {dim:'A',rev:false,text:"When making plans with other people, I'm happy to work around their schedules."},
+ {dim:'O',rev:false,text:"I like wondering what life would look like if I'd taken a different path."},
+ {dim:'S',rev:false,text:"Even under a lot of pressure, I can find my rhythm again."}];
+var BF_OPTIONS=['Strongly disagree','Disagree','Not sure either way','Agree','Strongly agree'];
+var BF_READINGS={
+ E:{high:"At a dinner with friends, you have probably asked everyone what they have been up to before the food arrives. If the table goes quiet for a few seconds, you are the one who tosses out a new topic. Afterward, a quiet evening at home still sounds good.",
+    mid:"On Friday you can talk all evening at a group dinner. On Saturday, with no plans, a home-cooked meal and two episodes of a show suit you just as well.",
+    low:"A small table with two or three people is where you really open up. In a big, loud room, you might step outside for air after a while — and that is where your best one-on-one chat of the night often happens."},
+ A:{high:"When a friend says \u201cI'm fine,\u201d you are likely to ask one more question: \u201cWant me to walk with you a bit?\u201d And if you are worn out yourself that day, suggesting tomorrow instead feels fine too.",
+    mid:"If a friend asks for help moving, you will give up an afternoon. If someone you barely know asks a favor, you will first ask what exactly they need, then check whether you actually have the time.",
+    low:"When someone vents in the group chat, your first instinct is to ask what actually happened. And when you disagree, you would rather say so plainly than let it sit."},
+ C:{high:"Meeting friends at ten on Saturday? You probably checked the route the night before and already have the tickets in your bag. If the plan changes at the last minute, give yourself a minute — you will want to rebuild the schedule in your head.",
+    mid:"Whatever is due tomorrow is usually packed and ready. The pile of unfolded laundry, though, can wait until the weekend if you are tired tonight.",
+    low:"With a deadline still far off, the file may sit as \u201cUntitled document\u201d for days. Once the calendar reminder pops up, you sit down and write pages in one go."},
+ S:{high:"When a message lands at the end of the day saying the plan has to change, your first move is to ask \u201cChange to when?\u201d and sort out what still fits today. By dinner, it may not be on your mind at all.",
+    mid:"A sudden \u201cWe need to talk tomorrow\u201d will make you reread that line a few times. Once you are busy with the work in front of you, it usually stops looming so large.",
+    low:"A vague message right before bed can keep your mind busy for a long while. Writing down the one question you want to ask in the morning — on a note, not in your head — can make it easier to let the loop rest."},
+ O:{high:"Walking past a small exhibition you have never heard of, you might duck in just to look. When a friend describes an approach you have never tried, your follow-up is usually \u201cSo how did that turn out?\u201d",
+    mid:"Of the three new places a friend sends you, one will catch your eye — and before long you have looked up its opening hours. The other two scroll past, and that is fine.",
+    low:"Learning a new dish, you reach first for the recipe that has already worked. If someone suggests a different method, you want to see how theirs turned out before you switch."}};
+/* Scoring copied from the verified version: raw per dim (rev ? 6-v : v), pct = round((raw-5)/20*100), bands high>=65 / mid 40-64 / low<40 */
+function bfBand(pct){return pct>=65?'high':(pct>=40?'mid':'low');}
+function bfScore(answers){var raw={},i,q,v;for(i=0;i<BF_DIMS.length;i++)raw[BF_DIMS[i].key]=0;for(i=0;i<BF_QUESTIONS.length;i++){q=BF_QUESTIONS[i];v=answers[i]||3;raw[q.dim]+=q.rev?(6-v):v;}var out={};for(i=0;i<BF_DIMS.length;i++){var key=BF_DIMS[i].key;var pct=Math.round((raw[key]-5)/20*100);out[key]={raw:raw[key],pct:pct,band:bfBand(pct),reading:BF_READINGS[key][bfBand(pct)]};}return out;}
+function joinList(arr){if(!arr||!arr.length)return '';if(arr.length===1)return arr[0];if(arr.length===2)return arr[0]+' and '+arr[1];return arr.slice(0,-1).join(', ')+' and '+arr[arr.length-1];}
+function bfNameList(keys){var out=[];for(var i=0;i<keys.length;i++)out.push(bfDimName(keys[i]));return out;}
+function bfExtremes(scored){var max=-1,min=101,i,key;for(i=0;i<BF_DIMS.length;i++){key=BF_DIMS[i].key;if(scored[key].pct>max)max=scored[key].pct;if(scored[key].pct<min)min=scored[key].pct;}var hiKeys=[],loKeys=[];for(i=0;i<BF_DIMS.length;i++){key=BF_DIMS[i].key;if(scored[key].pct===max)hiKeys.push(key);if(scored[key].pct===min)loKeys.push(key);}return{hi:hiKeys[0],lo:loKeys[0],hiKeys:hiKeys,loKeys:loKeys,allEqual:(max===min)};}
+function bfDimName(key){for(var i=0;i<BF_DIMS.length;i++)if(BF_DIMS[i].key===key)return BF_DIMS[i].name;return key;}
+function bfCallout(scored){var ex=bfExtremes(scored);if(ex.allEqual)return "All five traits came out even this time. Start with the one you are most curious about.";if(ex.hiKeys.length===1&&ex.loKeys.length===1)return "This time, "+bfDimName(ex.hi)+" scored highest and "+bfDimName(ex.lo)+" scored lowest.";var hiPart=ex.hiKeys.length>1?(joinList(bfNameList(ex.hiKeys))+" tied for highest at "+scored[ex.hi].pct+"%"):(bfDimName(ex.hi)+" scored highest at "+scored[ex.hi].pct+"%");var loPart=ex.loKeys.length>1?(joinList(bfNameList(ex.loKeys))+" tied for lowest at "+scored[ex.lo].pct+"%"):(bfDimName(ex.lo)+" scored lowest at "+scored[ex.lo].pct+"%");return "This time, "+hiPart+", and "+loPart+".";}
+
+/* ============ IKIGAI DATA (structure & scoring unchanged) ============ */
+var IK_QUESTIONS=[
+ {d:'love',t:"On a free weekend, there is something I reach for without anyone having to push me."},
+ {d:'good',t:"Friends often ask for my help with problems I know how to solve."},
+ {d:'need',t:"The thing that frustrates me is not just my problem — plenty of people around me deal with it too."},
+ {d:'paid',t:"I have skills that people would gladly pay for."},
+ {d:'love',t:"Some activities absorb me so completely that an hour passes without me checking my phone."},
+ {d:'good',t:"Some things are a slog for other people and just come easily to me."},
+ {d:'need',t:"If what I make saves someone time or a few wrong turns, that feels worth it."},
+ {d:'paid',t:"I have a rough idea who would pay for what I can do, and what problem it solves for them."},
+ {d:'love',t:"I would keep tinkering with the things I love even if nobody praised them or shared them."},
+ {d:'good',t:"When people praise my work, it's genuine, not just politeness."},
+ {d:'need',t:"I want the things I spend my days on to be genuinely useful to someone."},
+ {d:'paid',t:"Even if I have not started yet, I can see a path from what I love to an income."},
+ {d:'love',t:"Get me talking about something I really care about and I will not run out of steam."},
+ {d:'good',t:"Even on an off day, the baseline quality of my work remains high."},
+ {d:'need',t:"I often notice the little gaps in daily life where you think: someone should really handle this."},
+ {d:'paid',t:"Talking about money does not make me squirm — I am willing to think hard about pricing and finding customers."}];
+var IK_DIMS={love:{name:'What you love',color:'#C07A5C'},good:{name:"What you're good at",color:'#5B7FB8'},need:{name:'What the world needs',color:'#6FA287'},paid:{name:'What you can be paid for',color:'#C9A25E'}};
+var IK_ORDER=['love','good','need','paid'];
+var IK_OPTIONS=['Very much like me','Mostly like me','Not sure','Not really like me','Not like me at all'];
+var IK_ARCH={
+ love_good:{name:'The Dedicated Maker',desc:"Your two highest corners are what you love and what you're good at — you rated both strongly. When those two point at the same activity, long stretches of work often don't feel like work. One thing to watch: skill that stays private reaches nobody. Good work still needs an audience, and showing yours is a separate habit from making it.",step:"This week, take the one thing you make most smoothly and actually show it once — post it, or hand it to one person who could use it. Watch the reaction before deciding anything else."},
+ love_need:{name:'The Caring Idealist',desc:"Your two highest corners are what you love and what the world needs — you rated both strongly. Whether the problems you care about are ones many other people share is something only checking with those people can confirm; this test just records how strongly you rated each corner. One thing to watch: questions about income and how much energy you can spare are easy to leave for later, and caring work done without settling them can run you dry.",step:"Pick the smallest version of the problem you care about. Spend two weeks making a tiny fix for it, put it in front of three people, and prove it helps before planning anything bigger."},
+ love_paid:{name:'The Commercial Creative',desc:"Your two highest corners are what you love and what you can be paid for — you enjoy the work and you're comfortable with the idea of charging for it. One possible risk is losing interest once the novelty wears off: being decent at ten things rarely beats being great at one.",step:"Give the thing you most want to do a fixed 90-day run, with no switching lanes during it. Find your first customer early, then reconsider."},
+ good_need:{name:'The Reliable Problem-Solver',desc:"Your two highest corners are what you're good at and what the world needs — you rated both strongly. If people do bring you problems you can solve, that is the overlap this pattern points to; it is worth checking against the problems that actually land on your desk. One thing to watch: if what you love sits well below these two in your answers, work that is only useful to other people can start to feel hollow over time.",step:"Write down the problems people most often bring you. Look through that list for the one you mind doing least — that one is a candidate worth going deeper on."},
+ good_paid:{name:'The Steady Professional',desc:"Your two highest corners are what you're good at and what you can be paid for — you rated both strongly, so the route from skill to income looks clear from where you stand; a real offer is the test of whether it actually is. One thing to watch: over time, work can shrink into just paying the bills, while enjoyment and meaning quietly wear away.",step:"Keep two hours a week for something you enjoy that earns nothing for now. No monetizing it — just rebuild the feeling of doing something for yourself."},
+ need_paid:{name:'The Opportunist Who Ships',desc:"Your two highest corners are what the world needs and what you can be paid for — you rated both strongly, which suggests you trust your eye for what is useful and what will sell. One possible risk is chasing trends: run after them long enough and none of what you built is really yours.",step:"From the opportunities on your radar, pick one and write down your answer to: \u201cIf this stopped being popular, would I still do it?\u201d The one where the answer is yes gets a serious six months."},
+ balanced:{name:'Even Across the Board',desc:"Your four corners scored close together, and none of them low — you rated something you love, something you're good at, an eye for what people need, and comfort with talking money all at a similar level. Scores like these don't point to one obvious first move, which can make choosing where to start the hard part.",step:"Set aside time each week for a month to explore one specific activity — pick it from your highest-scoring corner. Adjust the rest once real feedback comes back."},
+ middle:{name:'No Strong Signal Yet',desc:"Your answers landed near the middle on all four corners — no corner scored high, and none scored especially low either. That usually means these statements didn't separate the corners for you today, not that the answers aren't there. Questions like these land differently when you answer them with one specific activity in mind.",step:"Pick one specific activity — something you actually did in the last month — and retake this test answering only about that. Or give two hours this weekend to one thing you're curious about, and notice whether you want to pick it up again next weekend."},
+ exploring:{name:'Still Finding the Road',desc:"Your answers did not show a strong score in any of the four areas. These answers do not tell us how much exploring you have already done — only that none of the statements in this test matched you strongly today. Answering with one specific activity in mind often changes the picture.",step:"Give two hours this weekend to one thing you are curious about — shoot a ten-second video on your phone, say. Afterward, write one line in your notes: do I want to pick this up again next weekend?"}};
+/* Scoring copied from the verified version */
+function ikScore(answers){var dims={love:0,good:0,need:0,paid:0};for(var i=0;i<IK_QUESTIONS.length;i++){var v=answers[i]||0;dims[IK_QUESTIONS[i].d]+=v;}var sorted=IK_ORDER.slice().sort(function(a,b){if(dims[b]!==dims[a])return dims[b]-dims[a];return IK_ORDER.indexOf(a)-IK_ORDER.indexOf(b);});var max=dims[sorted[0]],min=dims[sorted[3]];var key;if(max<=11)key='exploring';else if(max-min<=3&&max<=13)key='middle';else if(max-min<=3)key='balanced';else{var pair=[sorted[0],sorted[1]].sort(function(a,b){return IK_ORDER.indexOf(a)-IK_ORDER.indexOf(b);});key=pair[0]+'_'+pair[1];}var pct={};for(var j=0;j<IK_ORDER.length;j++)pct[IK_ORDER[j]]=Math.round((dims[IK_ORDER[j]]-4)/16*100);var sKeys=[],wKeys=[];for(var m=0;m<IK_ORDER.length;m++){if(dims[IK_ORDER[m]]===max)sKeys.push(IK_ORDER[m]);if(dims[IK_ORDER[m]]===min)wKeys.push(IK_ORDER[m]);}return{dims:dims,pct:pct,sorted:sorted,strongest:sorted[0],weakest:sorted[3],strongestKeys:sKeys,weakestKeys:wKeys,key:key,archetype:IK_ARCH[key]};}
+function ikNameList(keys){var out=[];for(var i=0;i<keys.length;i++)out.push(IK_DIMS[keys[i]].name);return out;}
+
+/* ============ COMBINED REPORT (rule-assembled from actual results) ============ */
+var COMBO_BY_TRAIT={
+ E:"Because Extraversion leads your Big Five profile, you may find you test ideas fastest out loud — in conversation, in front of people, with feedback coming back the same day.",
+ A:"Because Agreeableness leads your Big Five profile, work that visibly helps specific people is more likely to keep you going than work done for abstract metrics.",
+ C:"Because Conscientiousness leads your Big Five profile, planning is likely fuel rather than bureaucracy for you — a schedule and a checklist are how intentions tend to become finished things.",
+ S:"Because Emotional Stability leads your Big Five profile, you may be able to stay with a slow, uncertain project after other people have gotten rattled and quit.",
+ O:"Because Openness leads your Big Five profile, repetition is the thing to watch: if the tenth run-through of the same task starts to feel flat, a version of the work that keeps changing is more likely to hold you."};
+var COMBO_BY_CORNER={
+ love:"With what you love as the fullest corner, motivation may not be the first bottleneck. A useful thing to notice: whether the less enjoyable parts — showing the work, pricing it, finishing it — get skipped, because those are usually what decide whether it reaches anyone.",
+ good:"With what you're good at as the fullest corner, the cheapest progress usually comes from deepening a skill you've already proven rather than starting a new one from zero. Treat that as a hypothesis: pick one proven skill and see whether a month of depth beats a month of novelty.",
+ need:"With what the world needs as the fullest corner, anchor the next step to one named person with that problem. If you can't name the person yet, finding them is the next step — it keeps the work concrete instead of theoretical.",
+ paid:"With what you can be paid for as the fullest corner, the open question is whether anyone actually pays. One way to find out: price one small thing and offer it to a few people. Their answer tells you more than any score can."};
+function comboText(bf,ik){var ex=bfExtremes(bf);var tied=ex.allEqual;var topK=ik.strongestKeys||[ik.strongest];var botK=ik.weakestKeys||[ik.weakest];var ikFlat=(ik.pct[ik.strongest]===ik.pct[ik.weakest]);var parts=[];
+if(tied){parts.push("All five of your Big Five traits came out even at "+bf[ex.hi].pct+"% this time, so there is no peak or low point to read into.");}
+else{var hiSeg=ex.hiKeys.length>1?("Your Big Five peak is shared \u2014 "+joinList(bfNameList(ex.hiKeys))+" tied highest at "+bf[ex.hi].pct+"%"):("Your Big Five peak is "+bfDimName(ex.hi)+" at "+bf[ex.hi].pct+"%");var loSeg=ex.loKeys.length>1?("your lowest score is shared too \u2014 "+joinList(bfNameList(ex.loKeys))+" at "+bf[ex.lo].pct+"%"):("your lowest score was "+bfDimName(ex.lo)+" at "+bf[ex.lo].pct+"%");parts.push(hiSeg+", and "+loSeg+".");}
+if(ikFlat){parts.push("On the Ikigai side, all four corners came out even at "+ik.pct[ik.strongest]+"%, and your pattern is \u201c"+ik.archetype.name+"\u201d.");}
+else{var topSeg=topK.length>1?(joinList(ikNameList(topK)).toLowerCase()+" tied fullest at "+ik.pct[ik.strongest]+"%"):(IK_DIMS[ik.strongest].name.toLowerCase()+" fullest at "+ik.pct[ik.strongest]+"%");var botSeg=botK.length>1?(joinList(ikNameList(botK)).toLowerCase()+" tied thinnest at "+ik.pct[ik.weakest]+"%"):(IK_DIMS[ik.weakest].name.toLowerCase()+" thinnest at "+ik.pct[ik.weakest]+"%");parts.push("On the Ikigai side you came out as \u201c"+ik.archetype.name+"\u201d, with "+topSeg+" and "+botSeg+".");}
+if(!tied){if(bf[ex.hi].pct>=40){for(var t=0;t<ex.hiKeys.length;t++)parts.push(COMBO_BY_TRAIT[ex.hiKeys[t]]);}else{parts.push("No trait scored in the mid range or above this time, so this run does not give a strong trait signal to build advice on.");}}
+if(!ikFlat){if(ik.pct[ik.strongest]>=40){for(var u=0;u<topK.length;u++)parts.push(COMBO_BY_CORNER[topK[u]]);}else{parts.push("No Ikigai corner scored in the mid range or above either, so treat the pattern name as a label for today's answers, not as a direction.");}}
+if(!tied&&bf[ex.lo].pct<40){if(ex.loKeys.length>1){parts.push("One thing to keep an eye on: "+joinList(bfNameList(ex.loKeys))+" at "+bf[ex.lo].pct+"% are your joint lowest scores. If a next step leans heavily on them, run it as a small experiment first and see how it actually feels.");}else{parts.push("One thing to keep an eye on: "+bfDimName(ex.lo)+" at "+bf[ex.lo].pct+"% is your lowest score. If a next step leans heavily on it, run it as a small experiment first and see how it actually feels.");}}
+return parts.join(" ");}
+
+/* ============ STORAGE & NAVIGATION ============ */
+var LS_BF='phub_bigfive',LS_IK='phub_ikigai';
+var MEM={};
+function load(key){var mem=MEM[key]||null,sto=null;try{var s=localStorage.getItem(key);if(s)sto=JSON.parse(s);}catch(e){}if(mem&&sto)return ((mem.ts||0)>=(sto.ts||0))?mem:sto;return mem||sto;}
+function save(key,val){MEM[key]=val;try{localStorage.setItem(key,JSON.stringify(val));MEM[key+'#failed']=false;return true;}catch(e){MEM[key+'#failed']=true;return false;}}
+function loadSaveFailed(key){if(!MEM[key]||!MEM[key+'#failed'])return false;var sto=null;try{var s=localStorage.getItem(key);if(s)sto=JSON.parse(s);}catch(e){}if(!sto)return true;return (MEM[key].ts||0)>=(sto.ts||0);}
+var SAVE_WARN_TEXT='Heads up: your browser would not save this result, so it is only kept on this page for now. If you close or reload the tab, it will be gone and the combined report will ask you to retake this test.';
+var SCREENS=['scrHome','bfIntro','bfQuiz','bfResult','ikIntro','ikQuiz','ikResult','scrReport'];
+function show(id){if(typeof bfTimer!=='undefined'&&bfTimer){clearTimeout(bfTimer);bfTimer=null;}if(typeof ikTimer!=='undefined'&&ikTimer){clearTimeout(ikTimer);ikTimer=null;}bfLock=false;ikLock=false;for(var i=0;i<SCREENS.length;i++){var el=document.getElementById(SCREENS[i]);if(el)el.classList.toggle('on',SCREENS[i]===id);}window.scrollTo(0,0);if(id==='scrHome')refreshHome();}
+function refreshHome(){var bf=load(LS_BF),ik=load(LS_IK);var sb=document.getElementById('statusBigFive'),si=document.getElementById('statusIkigai');var vb=document.getElementById('viewBigFive'),vi=document.getElementById('viewIkigai');if(bf&&bf.scored){var bfEx=bfExtremes(bf.scored);sb.textContent=bfEx.allEqual?'Done — all five traits even':(bfEx.hiKeys.length>1?('Done — top traits tied: '+joinList(bfNameList(bfEx.hiKeys))):('Done — strongest: '+bfDimName(bfEx.hi)));sb.className='status done';document.getElementById('goBigFive').textContent='Retake the Big Five test';vb.style.display='block';}else{sb.textContent='Not taken yet';sb.className='status todo';document.getElementById('goBigFive').textContent='Take the Big Five test';vb.style.display='none';}if(ik&&ik.result){si.textContent='Done — your pattern: '+ik.result.archetype.name;si.className='status done';document.getElementById('goIkigai').textContent='Retake the Ikigai test';vi.style.display='block';}else{si.textContent='Not taken yet';si.className='status todo';document.getElementById('goIkigai').textContent='Take the Ikigai test';vi.style.display='none';}var rb=document.getElementById('goReport');if(bf&&bf.scored&&ik&&ik.result){rb.disabled=false;rb.textContent='View combined report';document.getElementById('reportTeaser').textContent='Both tests are done — your combined report is ready.';}else{rb.disabled=true;rb.textContent='Finish both tests to unlock';var missing=[];if(!(bf&&bf.scored))missing.push('Big Five');if(!(ik&&ik.result))missing.push('Ikigai');document.getElementById('reportTeaser').textContent='Still to take: '+missing.join(' and ')+'. Use the test cards above to start — each one takes about two minutes.';}}
+document.getElementById('navHome').addEventListener('click',function(){show('scrHome');});
+document.getElementById('goBigFive').addEventListener('click',function(){show('bfIntro');});
+document.getElementById('goIkigai').addEventListener('click',function(){show('ikIntro');});
+document.getElementById('goReport').addEventListener('click',function(){renderReport();show('scrReport');});
+document.getElementById('viewBigFive').addEventListener('click',function(){var rec=load(LS_BF);if(rec&&rec.scored){bfRenderResult(rec.scored,loadSaveFailed(LS_BF));show('bfResult');}});
+document.getElementById('viewIkigai').addEventListener('click',function(){var rec=load(LS_IK);if(rec&&rec.result){ikRenderResult(rec.result,loadSaveFailed(LS_IK));show('ikResult');}});
+
+/* ============ BIG FIVE FLOW ============ */
+var bfAnswers=[],bfCur=0,bfLock=false,bfTimer=null;
+function bfRenderQ(){var q=BF_QUESTIONS[bfCur];document.getElementById('bfProgTxt').textContent='Question '+(bfCur+1)+' of '+BF_QUESTIONS.length;document.getElementById('bfProgFill').style.width=(bfCur/BF_QUESTIONS.length*100)+'%';document.getElementById('bfBack').style.visibility=bfCur>0?'visible':'hidden';document.getElementById('bfQText').textContent=q.text;var box=document.getElementById('bfOpts');box.innerHTML='';for(var i=0;i<BF_OPTIONS.length;i++){(function(val){var b=document.createElement('button');b.type='button';b.className='opt'+(bfAnswers[bfCur]===val?' on':'');var d=document.createElement('span');d.className='dot';b.appendChild(d);b.appendChild(document.createTextNode(BF_OPTIONS[val-1]));b.addEventListener('click',function(){if(bfLock)return;bfLock=true;bfAnswers[bfCur]=val;var sib=box.children;for(var j=0;j<sib.length;j++)sib[j].classList.remove('on');b.classList.add('on');bfTimer=setTimeout(function(){bfTimer=null;bfLock=false;if(bfCur<BF_QUESTIONS.length-1){bfCur++;bfRenderQ();}else bfFinish();},220);});box.appendChild(b);})(i+1);}}
+document.getElementById('bfStart').addEventListener('click',function(){bfAnswers=[];bfCur=0;show('bfQuiz');bfRenderQ();});
+document.getElementById('bfBack').addEventListener('click',function(){if(bfLock||bfCur===0)return;bfCur--;bfRenderQ();});
+function bfFinish(){var scored=bfScore(bfAnswers);var ok=save(LS_BF,{answers:bfAnswers,scored:scored,ts:Date.now()});bfRenderResult(scored,!ok);show('bfResult');}
+function bfRenderResult(scored,saveFailed){document.getElementById('bfCallout').textContent=bfCallout(scored);var warn=document.getElementById('bfSaveWarn');if(saveFailed){warn.textContent=SAVE_WARN_TEXT;warn.style.display='block';}else{warn.style.display='none';}var box=document.getElementById('bfDims');box.innerHTML='';for(var i=0;i<BF_DIMS.length;i++){var d=BF_DIMS[i],s=scored[d.key];var div=document.createElement('div');div.className='dim';var head=document.createElement('div');head.className='dim-head';var nm=document.createElement('span');nm.className='dim-name';nm.textContent=d.name;var vl=document.createElement('span');vl.className='dim-val';vl.textContent=s.pct+'%';head.appendChild(nm);head.appendChild(vl);var bar=document.createElement('div');bar.className='bar';var fill=document.createElement('i');fill.style.background=d.color;fill.style.width='0%';bar.appendChild(fill);var p=document.createElement('p');p.textContent=s.reading;div.appendChild(head);div.appendChild(bar);div.appendChild(p);box.appendChild(div);(function(f,pct){setTimeout(function(){f.style.width=pct+'%';},60);})(fill,s.pct);}}
+document.getElementById('bfAgain').addEventListener('click',function(){show('bfIntro');});
+document.getElementById('bfHome').addEventListener('click',function(){show('scrHome');});
+document.getElementById('bfToIkigai').addEventListener('click',function(){show('ikIntro');});
+
+/* ============ IKIGAI FLOW ============ */
+var ikAnswers=[],ikCur=0,ikLock=false,ikTimer=null;
+var IK_VALS=[5,4,3,2,1];
+function ikRenderQ(){document.getElementById('ikProgTxt').textContent='Question '+(ikCur+1)+' of '+IK_QUESTIONS.length;document.getElementById('ikProgFill').style.width=(ikCur/IK_QUESTIONS.length*100)+'%';document.getElementById('ikBack').style.visibility=ikCur>0?'visible':'hidden';document.getElementById('ikQText').textContent=IK_QUESTIONS[ikCur].t;var box=document.getElementById('ikOpts');box.innerHTML='';for(var i=0;i<IK_OPTIONS.length;i++){(function(val,idx){var b=document.createElement('button');b.type='button';b.className='opt'+(ikAnswers[ikCur]===val?' on':'');var d=document.createElement('span');d.className='dot';b.appendChild(d);b.appendChild(document.createTextNode(IK_OPTIONS[idx]));b.addEventListener('click',function(){if(ikLock)return;ikLock=true;ikAnswers[ikCur]=val;var sib=box.children;for(var j=0;j<sib.length;j++)sib[j].classList.remove('on');b.classList.add('on');ikTimer=setTimeout(function(){ikTimer=null;ikLock=false;if(ikCur<IK_QUESTIONS.length-1){ikCur++;ikRenderQ();}else ikFinish();},220);});box.appendChild(b);})(IK_VALS[i],i);}}
+document.getElementById('ikStart').addEventListener('click',function(){ikAnswers=[];ikCur=0;show('ikQuiz');ikRenderQ();});
+document.getElementById('ikBack').addEventListener('click',function(){if(ikLock||ikCur===0)return;ikCur--;ikRenderQ();});
+function ikFinish(){var res=ikScore(ikAnswers);var ok=save(LS_IK,{answers:ikAnswers,result:res,ts:Date.now()});ikRenderResult(res,!ok);show('ikResult');}
+function ikRenderResult(res,saveFailed){document.getElementById('ikName').textContent=res.archetype.name;document.getElementById('ikDesc').textContent=res.archetype.desc;document.getElementById('ikStep').textContent=res.archetype.step;var warn=document.getElementById('ikSaveWarn');if(saveFailed){warn.textContent=SAVE_WARN_TEXT;warn.style.display='block';}else{warn.style.display='none';}if(res.pct[res.strongest]===res.pct[res.weakest]){document.getElementById('ikStrong').textContent='All four corners scored the same: '+res.pct[res.strongest]+'%';document.getElementById('ikWeak').textContent='';}else{var topK=res.strongestKeys||[res.strongest],botK=res.weakestKeys||[res.weakest];document.getElementById('ikStrong').textContent=topK.length>1?('Fullest corners (tied): '+joinList(ikNameList(topK))+' ('+res.pct[res.strongest]+'% each)'):('Fullest corner: '+IK_DIMS[res.strongest].name+' ('+res.pct[res.strongest]+'%)');document.getElementById('ikWeak').textContent=botK.length>1?('Still growing (tied): '+joinList(ikNameList(botK))+' ('+res.pct[res.weakest]+'% each)'):('Still growing: '+IK_DIMS[res.weakest].name+' ('+res.pct[res.weakest]+'%)');}var box=document.getElementById('ikBars');box.innerHTML='';for(var i=0;i<IK_ORDER.length;i++){var k=IK_ORDER[i];var row=document.createElement('div');row.className='brow';var bl=document.createElement('div');bl.className='bl';var a=document.createElement('span');a.textContent=IK_DIMS[k].name;var b2=document.createElement('span');b2.textContent=res.pct[k]+'%';bl.appendChild(a);bl.appendChild(b2);var tr=document.createElement('div');tr.className='track';var f=document.createElement('div');f.className='fill';f.style.background=IK_DIMS[k].color;f.style.width='0%';tr.appendChild(f);row.appendChild(bl);row.appendChild(tr);box.appendChild(row);(function(el,pct){setTimeout(function(){el.style.width=pct+'%';},60);})(f,res.pct[k]);}}
+document.getElementById('ikAgain').addEventListener('click',function(){show('ikIntro');});
+document.getElementById('ikHome').addEventListener('click',function(){show('scrHome');});
+document.getElementById('ikToReport').addEventListener('click',function(){renderReport();show('scrReport');});
+
+/* ============ REPORT ============ */
+function renderReport(){var bfRec=load(LS_BF),ikRec=load(LS_IK);var body=document.getElementById('reportBody');body.innerHTML='';document.getElementById('exportCard').style.display='none';if(!bfRec||!bfRec.scored||!ikRec||!ikRec.result){var missing=[];if(!bfRec||!bfRec.scored)missing.push('Big Five Personality Test');if(!ikRec||!ikRec.result)missing.push('Ikigai Test');var c=document.createElement('div');c.className='card';var h=document.createElement('h2');h.textContent='Not unlocked yet';var p=document.createElement('p');p.textContent='Your combined report needs both tests. Still to take: '+missing.join(' and ')+'. Each one takes about two minutes — start right here:';c.appendChild(h);c.appendChild(p);if(!bfRec||!bfRec.scored){var bb=document.createElement('button');bb.type='button';bb.className='btn';bb.textContent='Take the Big Five test';bb.addEventListener('click',function(){show('bfIntro');});c.appendChild(bb);}if(!ikRec||!ikRec.result){var ib=document.createElement('button');ib.type='button';ib.className='btn';ib.textContent='Take the Ikigai test';ib.addEventListener('click',function(){show('ikIntro');});c.appendChild(ib);}body.appendChild(c);return;}
+var bf=bfRec.scored,ik=ikRec.result;var ex=bfExtremes(bf);
+if(loadSaveFailed(LS_BF)||loadSaveFailed(LS_IK)){var w=document.createElement('p');w.className='savewarn';w.textContent=SAVE_WARN_TEXT;body.appendChild(w);}
+var sum=document.createElement('div');sum.className='card';var sh=document.createElement('h2');sh.textContent='The short version';var sp=document.createElement('p');sp.className='combo';sp.textContent=comboText(bf,ik);sum.appendChild(sh);sum.appendChild(sp);body.appendChild(sum);
+var bfc=document.createElement('div');bfc.className='card';var bh=document.createElement('h2');bh.textContent='Big Five — your five traits';bfc.appendChild(bh);for(var i=0;i<BF_DIMS.length;i++){var d=BF_DIMS[i],s=bf[d.key];var div=document.createElement('div');div.className='dim';var head=document.createElement('div');head.className='dim-head';var nm=document.createElement('span');nm.className='dim-name';nm.textContent=d.name;var vl=document.createElement('span');vl.className='dim-val';vl.textContent=s.pct+'%';head.appendChild(nm);head.appendChild(vl);var bar=document.createElement('div');bar.className='bar';var fill=document.createElement('i');fill.style.background=d.color;fill.style.width=s.pct+'%';bar.appendChild(fill);div.appendChild(head);div.appendChild(bar);bfc.appendChild(div);}var bp=document.createElement('p');bp.textContent=ex.allEqual?('All five traits scored the same this time: '+bf[ex.hi].pct+'%.'):(((ex.hiKeys.length>1)?('Strongest (tied): '+joinList(bfNameList(ex.hiKeys))+' ('+bf[ex.hi].pct+'%).'):('Strongest: '+bfDimName(ex.hi)+' ('+bf[ex.hi].pct+'%).'))+' '+((ex.loKeys.length>1)?('Lowest (tied): '+joinList(bfNameList(ex.loKeys))+' ('+bf[ex.lo].pct+'%).'):('Lowest: '+bfDimName(ex.lo)+' ('+bf[ex.lo].pct+'%).')));bfc.appendChild(bp);body.appendChild(bfc);
+var ikc=document.createElement('div');ikc.className='card';var ih=document.createElement('h2');ih.textContent='Ikigai — '+ik.archetype.name;ikc.appendChild(ih);for(var j=0;j<IK_ORDER.length;j++){var k2=IK_ORDER[j];var idiv=document.createElement('div');idiv.className='dim';var ihead=document.createElement('div');ihead.className='dim-head';var inm=document.createElement('span');inm.className='dim-name';inm.textContent=IK_DIMS[k2].name;var ivl=document.createElement('span');ivl.className='dim-val';ivl.textContent=ik.pct[k2]+'%';ihead.appendChild(inm);ihead.appendChild(ivl);var ibar=document.createElement('div');ibar.className='bar';var ifill=document.createElement('i');ifill.style.background=IK_DIMS[k2].color;ifill.style.width=ik.pct[k2]+'%';ibar.appendChild(ifill);idiv.appendChild(ihead);idiv.appendChild(ibar);ikc.appendChild(idiv);}var ip=document.createElement('p');ip.textContent=ik.archetype.desc;ikc.appendChild(ip);var istep=document.createElement('p');istep.innerHTML='';istep.textContent='Next step: '+ik.archetype.step;ikc.appendChild(istep);body.appendChild(ikc);
+var foot=document.createElement('p');foot.className='fun';foot.textContent='For self-reflection and entertainment. Scores describe how you answered today — they are not a clinical assessment and not a verdict on your future. Percentages are your answers rescaled onto a 0–100 scale, not percentiles.';body.appendChild(foot);document.getElementById('exportCard').style.display='block';refreshExport();}
+document.getElementById('reportHome').addEventListener('click',function(){show('scrHome');});
+
+/* ============ PAID EXPORT (unlock-gated) ============ */
+/* Launch config placeholder: set paymentUrl to the checkout link (itch.io / Lemon Squeezy / Ko-fi)
+   and add hubHash() of each issued unlock code to unlockHashes before selling.
+   A static page can only check codes client-side, so treat this as a soft gate —
+   move verification server-side if the codes ever guard real value. */
+var HUB_CONFIG={paymentUrl:'',unlockHashes:[],storageKey:'phub_unlocked'};
+function hubHash(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}return 'h'+h.toString(16);}
+function validateUnlockCode(code){if(!code)return false;var h=hubHash(String(code).trim());for(var i=0;i<HUB_CONFIG.unlockHashes.length;i++){if(HUB_CONFIG.unlockHashes[i]===h)return true;}return false;}
+function hubUnlocked(){if(MEM.unlocked)return true;try{return localStorage.getItem(HUB_CONFIG.storageKey)==='1';}catch(e){return false;}}
+function hubSetUnlocked(){MEM.unlocked=true;try{localStorage.setItem(HUB_CONFIG.storageKey,'1');}catch(e){}}
+function refreshExport(){var un=hubUnlocked();document.getElementById('unlockArea').style.display=un?'none':'block';document.getElementById('expPrint').disabled=!un;document.getElementById('expShare').disabled=!un;if(HUB_CONFIG.paymentUrl){document.getElementById('buyLine').style.display='block';document.getElementById('buyLink').href=HUB_CONFIG.paymentUrl;}}
+document.getElementById('unlockBtn').addEventListener('click',function(){var code=document.getElementById('unlockInput').value;if(validateUnlockCode(code)){hubSetUnlocked();refreshExport();}else{document.getElementById('unlockMsg').textContent='That code did not check out — double-check it and try again.';}});
+document.getElementById('expPrint').addEventListener('click',function(){if(hubUnlocked())window.print();});
+document.getElementById('expShare').addEventListener('click',function(){if(hubUnlocked())shareImage();});
+function shareImage(){var bfRec=load(LS_BF),ikRec=load(LS_IK);if(!bfRec||!bfRec.scored||!ikRec||!ikRec.result)return;var bf=bfRec.scored,ik=ikRec.result;var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var g=cv.getContext('2d');g.fillStyle='#FAF6EF';g.fillRect(0,0,1080,1350);g.textAlign='center';g.font='600 44px Georgia,serif';g.fillStyle='#2B2622';g.fillText('Personality Hub',540,110);g.font='24px sans-serif';g.fillStyle='#7A7268';g.fillText('My Big Five + Ikigai snapshot',540,152);g.textAlign='left';var y=230;g.font='700 30px Georgia,serif';g.fillStyle='#B5442C';g.fillText('Big Five',80,y);y+=26;for(var i=0;i<BF_DIMS.length;i++){var d=BF_DIMS[i],s=bf[d.key];y+=44;g.font='26px sans-serif';g.fillStyle='#2B2622';g.fillText(d.name,80,y);g.textAlign='right';g.fillText(s.pct+'%',1000,y);g.textAlign='left';g.fillStyle='rgba(43,38,34,.10)';g.fillRect(80,y+12,920,16);g.fillStyle=d.color;g.fillRect(80,y+12,Math.round(920*s.pct/100),16);y+=28;}y+=50;g.font='700 30px Georgia,serif';g.fillStyle='#B5442C';g.fillText('Ikigai — '+ik.archetype.name,80,y);y+=26;for(var j=0;j<IK_ORDER.length;j++){var k=IK_ORDER[j];y+=44;g.font='26px sans-serif';g.fillStyle='#2B2622';g.fillText(IK_DIMS[k].name,80,y);g.textAlign='right';g.fillText(ik.pct[k]+'%',1000,y);g.textAlign='left';g.fillStyle='rgba(43,38,34,.10)';g.fillRect(80,y+12,920,16);g.fillStyle=IK_DIMS[k].color;g.fillRect(80,y+12,Math.round(920*ik.pct[k]/100),16);y+=28;}g.textAlign='center';g.font='22px sans-serif';g.fillStyle='#A79E93';g.fillText('For self-reflection and entertainment — scores are rescaled answers, not percentiles.',540,1300);if(cv.toBlob){cv.toBlob(function(blob){if(!blob)return;var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personality-hub-report.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);});}}
+refreshHome();
+/* test hooks */
+window.__hub={bfScore:bfScore,ikScore:ikScore,comboText:comboText,bfCallout:bfCallout,validateUnlockCode:validateUnlockCode,hubHash:hubHash,hubUnlocked:hubUnlocked};
+</script>
+</body>
+</html>

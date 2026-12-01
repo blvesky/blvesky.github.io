@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CPS Test — Clicks Per Second — Quick Six</title>
+  <meta name="description" content="How many clicks per second can you manage? 5 or 10 second rounds, works with mouse or touch." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">Quick Six</a>
+      <nav><a href="./index.html">All tests</a><a href="./scores.html">Your scores</a></nav>
+    </div>
+
+    <h2 class="ptitle">CPS Test</h2>
+    <p class="desc">Clicks per second. Pick a length, then tap the box<br />as many times as you can before the clock runs out.</p>
+    <div class="seg" id="cpsSeg">
+      <button type="button" data-dur="5" class="on">5 seconds</button>
+      <button type="button" data-dur="10">10 seconds</button>
+    </div>
+    <div class="pad" id="cpsPad">
+      <p class="big" id="cpsBig">Tap here to start</p>
+      <p class="small" id="cpsSmall">The clock starts on your first tap</p>
+    </div>
+    <div class="hud"><span>Clicks: <b id="cpsCount">0</b></span><span>Time left: <b id="cpsTime">—</b></span></div>
+    <div class="result" id="result">
+      <div class="rcard">
+        <p class="meta">CPS TEST · RESULT</p>
+        <p class="score" id="resScore"></p>
+        <p class="grade" id="resGrade"></p>
+        <p class="detail" id="resDetail"></p>
+        <p class="bestline" id="resBest"></p>
+      </div>
+      <button type="button" class="btn" id="againBtn">Run it again</button>
+      <button type="button" class="btn ghost" id="exportBtn">Export score card (PNG)</button>
+      <p class="bestline" id="exportMsg" style="text-align:center"></p>
+      <a class="btn ghost" href="./scores.html">See all your scores</a>
+      <div class="cross">
+        <h3>Keep going — five more tests</h3>
+        <div class="cards" id="crossLinks"></div>
+      </div>
+    </div>
+    <footer>Six short tests. Scores stay in your browser — nothing is uploaded, no account, no sign-up.</footer>
+  </div>
+  <script src="./common.js"></script>
+  <script src="./cps.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Your Scores — Quick Six</title>
+  <meta name="description" content="Your best scores across all six Quick Six tests, saved locally in your browser." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">Quick Six</a>
+      <nav><a href="./index.html">All tests</a><a href="./scores.html">Your scores</a></nav>
+    </div>
+
+    <h2 class="ptitle">Your scores</h2>
+    <p class="desc">Best result per test, saved in this browser on this device.<br />Tap a row to run that test again.</p>
+    <div id="scoreRows" style="margin-top:20px"></div>
+    <p class="desc" id="scoreNote" style="margin-top:18px"></p>
+    <button type="button" class="btn" id="scoreExportBtn">Export score card (PNG)</button>
+    <p class="desc" id="exportMsg" style="margin-top:10px"></p>
+    <div id="unlockRow" style="display:none;margin-top:14px">
+      <p class="desc">Free exports are used up for this month. Unlock unlimited score-card exports with your unlock code:</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+        <input class="typein" id="unlockInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Unlock code" style="max-width:260px" />
+        <button type="button" class="btn small" id="unlockBtn" style="width:auto;padding:0 26px">Unlock</button>
+        <a class="btn ghost small" id="payLink" href="#" target="_blank" rel="noopener" style="display:none;width:auto;padding:0 26px">Get an unlock code</a>
+      </div>
+      <p class="desc" id="unlockMsg" style="margin-top:10px"></p>
+    </div>
+    <button type="button" class="btn ghost" id="clearBtn">Clear all scores</button>
+    <footer>Six short tests. Scores stay in your browser — nothing is uploaded, no account, no sign-up.</footer>
+  </div>
+  <script src="./common.js"></script>
+  <script src="./scores.js"></script>
+</body>
+</html>

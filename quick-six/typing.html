@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Typing Speed Test — WPM & Accuracy — Quick Six</title>
+  <meta name="description" content="Type common English words against the clock. 30 or 60 seconds. Words per minute and accuracy, counted live." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">Quick Six</a>
+      <nav><a href="./index.html">All tests</a><a href="./scores.html">Your scores</a></nav>
+    </div>
+
+    <h2 class="ptitle">Typing Test</h2>
+    <p class="desc">Common English words, back to back. Type what you see —<br />wrong letters turn red. The clock starts on your first key.</p>
+    <div class="seg" id="typeSeg">
+      <button type="button" data-dur="30" class="on">30 seconds</button>
+      <button type="button" data-dur="60">60 seconds</button>
+    </div>
+    <div class="hud"><span>Time left: <b id="typeTime">30</b>s</span><span>WPM: <b id="typeWpm">0</b></span><span>Accuracy: <b id="typeAcc">—</b></span></div>
+    <div class="typebox" id="typeBox"></div>
+    <input class="typein" id="typeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Start typing here" style="margin-top:14px" />
+    <div class="result" id="result">
+      <div class="rcard">
+        <p class="meta">TYPING TEST · RESULT</p>
+        <p class="score" id="resScore"></p>
+        <p class="grade" id="resGrade"></p>
+        <p class="detail" id="resDetail"></p>
+        <p class="bestline" id="resBest"></p>
+      </div>
+      <button type="button" class="btn" id="againBtn">Run it again</button>
+      <button type="button" class="btn ghost" id="exportBtn">Export score card (PNG)</button>
+      <p class="bestline" id="exportMsg" style="text-align:center"></p>
+      <a class="btn ghost" href="./scores.html">See all your scores</a>
+      <div class="cross">
+        <h3>Keep going — five more tests</h3>
+        <div class="cards" id="crossLinks"></div>
+      </div>
+    </div>
+    <footer>Six short tests. Scores stay in your browser — nothing is uploaded, no account, no sign-up.</footer>
+  </div>
+  <script src="./common.js"></script>
+  <script src="./typing.js"></script>
+</body>
+</html>

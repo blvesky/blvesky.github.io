@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BluSky Studio — Small Browser Tools</title>
+<meta name="description" content="Small, honest browser tools: skill tests, a decision wheel, and personality tests. Free, no sign-up, everything runs on your device." />
+<style>
+  :root { --ink:#2B2622; --muted:#7A7268; --accent:#B5442C; --paper:#FAF6EF; --line:rgba(43,38,34,.12); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); }
+  .wrap { max-width:880px; margin:0 auto; padding:56px 22px 64px; }
+  h1 { font-size:40px; margin:0 0 8px; font-weight:600; }
+  .sub { color:var(--muted); font-size:18px; margin:0 0 40px; font-family:Helvetica,Arial,sans-serif; }
+  .cards { display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:680px){ .cards{ grid-template-columns:1fr 1fr 1fr; } }
+  a.card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:22px 20px; background:#fff; transition:transform .12s ease, box-shadow .12s ease; }
+  a.card:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(43,38,34,.08); }
+  .card h2 { font-size:21px; margin:0 0 8px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; line-height:1.5; font-family:Helvetica,Arial,sans-serif; }
+  .card .go { display:inline-block; margin-top:14px; color:var(--accent); font-family:Helvetica,Arial,sans-serif; font-size:14px; font-weight:700; }
+  footer { margin-top:44px; color:var(--muted); font-size:13px; font-family:Helvetica,Arial,sans-serif; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BluSky Studio</h1>
+    <p class="sub">Small browser tools that run entirely on your device. Free, no sign-up, nothing uploaded.</p>
+    <div class="cards">
+      <a class="card" href="./quick-six/">
+        <h2>Quick Six</h2>
+        <p>Six 30-second tests: reaction time, sequence memory, number memory, CPS, aim and typing speed — with a shareable score card.</p>
+        <span class="go">Take the tests →</span>
+      </a>
+      <a class="card" href="./spin-the-wheel/">
+        <h2>Spin the Wheel</h2>
+        <p>A name picker for classrooms, giveaways and streams. Weighted entries, elimination mode, shareable links, big-screen live mode.</p>
+        <span class="go">Spin it →</span>
+      </a>
+      <a class="card" href="./personality-hub/">
+        <h2>Personality Hub</h2>
+        <p>Big Five and Ikigai tests with one combined, honest report. For self-reflection and entertainment.</p>
+        <span class="go">See yourself →</span>
+      </a>
+    </div>
+    <footer>All tools run locally in your browser — scores and answers stay on your device.</footer>
+  </div>
+</body>
+</html>
